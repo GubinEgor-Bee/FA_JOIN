@@ -1,0 +1,52 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[codz]
+*$py.class
+
+# Virtual environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# IDE
+.idea/
+.vscode/
+
+# Ruff
+.ruff_cache/
+
+# Тесты и покрытие
+.pytest_cache/
+# tests/
+htmlcov/
+.coverage
+.coverage.*
+*.cover
+
+# Документация
+docs/
+
+# Docker
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# Базы данных
+*.sqlite3
+db.sqlite3-journal
+
+# Статика и медиа (продакшен)
+staticfiles/
+media/
+
+# Логи
+*.log

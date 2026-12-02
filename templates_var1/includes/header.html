@@ -1,0 +1,145 @@
+{% load static %}
+
+<style>
+    /* Светло-бирюзовая цветовая гамма */
+    :root {
+        --turquoise-primary: #14b8a6;      /* Основной бирюзовый */
+        --turquoise-hover: #0d9488;        /* Тёмно-бирюзовый для ховеров */
+        --turquoise-light: #f0fdfa;        /* Светлый фон */
+        --turquoise-border: #ccfbf1;       /* Нежные границы */
+        --turquoise-text: #115e59;         /* Текст заголовков и акцентов */
+    }
+
+    .site-header {
+        background: #ffffff;
+        border-bottom: 1px solid var(--turquoise-border);
+    }
+
+    .logo-link {
+        color: var(--turquoise-text) !important;
+        font-weight: 800;
+        letter-spacing: 0.5px;
+    }
+
+    .nav-link {
+        color: #334155 !important;
+        transition: color 0.2s, background-color 0.2s;
+    }
+
+    .nav-link:hover {
+        color: var(--turquoise-hover) !important;
+        background-color: var(--turquoise-light);
+    }
+
+    .nav-link svg {
+        stroke: var(--turquoise-primary);
+    }
+
+    /* Кнопки */
+    .button.black {
+        background-color: var(--turquoise-primary) !important;
+        color: #ffffff !important;
+        border-color: var(--turquoise-primary) !important;
+    }
+
+    .button.black:hover {
+        background-color: var(--turquoise-hover) !important;
+        border-color: var(--turquoise-hover) !important;
+    }
+
+    .button-login {
+        border: 1px solid var(--turquoise-border) !important;
+        color: var(--turquoise-text) !important;
+    }
+
+    .button-login:hover {
+        background-color: var(--turquoise-light) !important;
+    }
+
+    /* Аватар и выпадающее меню */
+    .avatar {
+        border: 2px solid var(--turquoise-border);
+    }
+
+    .user-sidebar {
+        background: #ffffff;
+        border-left: 1px solid var(--turquoise-border);
+    }
+
+    .sidebar-content a:hover,
+    .sidebar-content .share-button:hover {
+        background-color: var(--turquoise-light);
+        color: var(--turquoise-hover);
+    }
+
+    .sidebar-divider {
+        border: none;
+        border-top: 1px solid var(--turquoise-border);
+    }
+</style>
+
+<div id="sidebarOverlay" class="sidebar-overlay"></div>
+<header class="site-header">
+    <div class="container">
+        <div class="header-content">
+            <a href="/projects/list" class="logo-link">FA JOIN</a>
+
+            <nav class="main-nav">
+                <a href="/projects/list" class="nav-link">
+                    {% include 'includes/svg/home.html' %}
+                    <p>Главная</p>
+                </a>
+                <a href="/users/list" class="nav-link">
+                    {% include 'includes/svg/participants.html' %}
+                    <p>Участники</p>
+                </a>
+                {% if request.user.is_authenticated %}
+                <a href="/projects/favorites" class="nav-link">
+                    {% include 'includes/svg/heart.html' %}
+                    <p>Избранное</p>
+                </a>
+                {% endif %}
+            </nav>
+
+            <div class="user-actions">
+                {% if request.user.is_authenticated %}
+                <a href="/projects/create-project" class="button nav-link black">
+                    {% include 'includes/svg/plus.html' %}
+                    <p>Создать проект</p>
+                </a>
+                <a class="user-menu nav-link">
+                    {% if request.user.avatar %}
+                        <img src="{{ request.user.avatar.url }}" alt="Аватар" class="avatar">
+                    {% else %}
+                        <img src="{% static 'images/default-avatar.png' %}" alt="Аватар по умолчанию" class="avatar">
+                    {% endif %}
+                    <span class="username">{{ request.user.name }} {{ request.user.surname }}</span>
+                </a>
+                {% else %}
+                <button class="button button-login nav-link" onclick="window.location.href='/users/login/'">
+                    {% include 'includes/svg/login.html' %}
+                    <p>Войти</p>
+                </button>
+                <button class="button button-register nav-link black" onclick="window.location.href='/users/register/'">
+                    {% include 'includes/svg/register.html' %}
+                    <p>Регистрация</p>
+                </button>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</header>
+<div id="userSidebar" class="user-sidebar">
+    <div class="sidebar-content">
+        <a href="/users/{{ request.user.id }}/"><span>{% include 'includes/svg/profile.html' %} Мой профиль</span></a>
+        <a href="/users/edit-profile/"><span>{% include 'includes/svg/settings.html' %} Редактировать профиль</span></a>
+        <a href="/users/change-password/"><span>{% include 'includes/svg/lock.html' %} Сменить пароль</span></a>
+        <a href="#"
+           class="share-button"
+           data-url="/users/{{ request.user.id }}">
+            {% include 'includes/svg/share.html' %} Поделиться профилем
+        </a>
+        <hr class="sidebar-divider">
+        <a href="/users/logout/"><span style="color: #e7000b;">{% include 'includes/svg/leave.html' %} Выйти</span></a>
+    </div>
+</div>
